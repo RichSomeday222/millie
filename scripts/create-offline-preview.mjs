@@ -1,20 +1,22 @@
 import { readFile, writeFile } from "node:fs/promises";
-// The Vercel entry remains index.html. This additional preview needs no server.
+// Keep index.html for hosting and add a file-based preview beside it.
 const html = await readFile("dist/index.html", "utf8");
 const jsPath = html.match(/<script[^>]+src="([^"]+)"/)[1];
 const cssPath = html.match(/<link[^>]+href="([^"]+\.css)"/)[1];
-const js = (await readFile(`dist${jsPath}`, "utf8")).replaceAll(
-  "/assets/",
-  "./assets/",
-);
-const css = (await readFile(`dist${cssPath}`, "utf8")).replaceAll(
-  "/assets/",
-  "./assets/",
+const readBuilt = (path) =>
+  readFile(`dist/${path.replace(/^\.?\//, "")}`, "utf8");
+const js = await readBuilt(jsPath);
+// External CSS resolves fonts relative to dist/assets; inline CSS resolves from dist.
+const css = (await readBuilt(cssPath)).replace(
+  /url\((["']?)([^)"']+)\1\)/g,
+  (match, quote, url) => {
+    if (/^(data:|https?:|\/|#)/.test(url)) return match;
+    return `url(${quote}./assets/${url.replace(/^\.\//, "")}${quote})`;
+  },
 );
 const preview = html
   .replace(/<script type="module"[^>]*><\/script>/, "")
   .replace(/<link rel="stylesheet"[^>]*>/, "")
-  .replace("/assets/brand/favicon.svg", "./assets/brand/favicon.svg")
   .replace("</head>", `<style>${css}</style></head>`)
   .replace("</body>", `<script type="module">${js}</script></body>`);
 await writeFile("dist/offline.html", preview);

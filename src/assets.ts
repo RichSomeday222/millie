@@ -20,5 +20,5 @@ export const insectAssets: Record<string, string> = Object.fromEntries(
     "imperial",
     "yellow",
     "tansy",
-  ].map((id) => [id, `/assets/insects/${id}.svg`]),
+  ].map((id) => [id, `./assets/insects/${id}.svg`]),
 );

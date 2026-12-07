@@ -82,6 +82,12 @@ npm run test:e2e
 
 The suite covers desktop and mobile, including bag persistence, discoveries, filters, dialogs, image loading, console errors, and horizontal overflow. Screenshots and traces are generated in `test-results/` on a local test run.
 
+## Deploy to GitHub Pages
+
+Live URL: **https://richsomeday222.github.io/millie/**
+
+The GitHub Actions workflow in `.github/workflows/deploy.yml` builds and deploys every push to `main`. In repository **Settings → Pages**, select **GitHub Actions** as the source. No keys or secrets are required. Relative asset paths support the `/millie/` project URL, Vercel, and the offline preview.
+
 ## Deploy to Vercel
 
 Import this directory as a Git repository/project. Choose **Vite**, build command **`npm run build`**, and output directory **`dist`**. `vercel.json` already specifies these values. No environment variables are needed. Navigation uses page anchors, so no SPA rewrites are required. Alternatively deploy `dist/` to any static host.

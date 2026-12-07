@@ -4,7 +4,7 @@ The original Figma artwork could not be retrieved: the connected Figma MCP retur
 
 ## Asset map
 
-Edit `src/assets.ts` to replace assets centrally. Use public paths beginning with `/assets/`.
+Edit `src/assets.ts` to replace assets centrally. Use public paths beginning with `./assets/`.
 
 | File stem | Collectible              |
 | --------- | ------------------------ |
@@ -29,7 +29,7 @@ Edit `src/assets.ts` to replace assets centrally. Use public paths beginning wit
 
 ### Logo
 
-Export the actual Millie logo to `public/assets/brand/logo.svg`, then set `brandAssets.logo` to `/assets/brand/logo.svg`. This replaces the header, footer, and about-section wordmarks. The text on the placeholder packages is separate; use original package exports to replace it.
+Export the actual Millie logo to `public/assets/brand/logo.svg`, then set `brandAssets.logo` to `./assets/brand/logo.svg`. This replaces the header, footer, and about-section wordmarks. The text on the placeholder packages is separate; use original package exports to replace it.
 
 ### Packaging
 
